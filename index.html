@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SPIRIT OF SAIGON — Keypoints Cơ Điện & ELV v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary:   #2d4e7a;
+    --secondary: #4db6bc;
+    --accent:    #fdb61d;
+    --success:   #009933;
+    --danger:    #cc3300;
+    --text:      #333333;
+    --bg:        #F2F4F8;
+    --white:     #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', sans-serif; color: var(--text); background: var(--bg); font-size: 13.5px; line-height: 1.6; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #1a3050 0%, var(--primary) 60%, #1a5a60 100%); color: #fff; padding: 32px 40px 24px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px; background: var(--secondary); opacity: .07; border-radius: 50%; }
+  .header::after  { content: ''; position: absolute; bottom: -40px; left: 200px; width: 180px; height: 180px; background: var(--accent); opacity: .05; border-radius: 50%; }
+  .nhc-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: .5px; margin-bottom: 4px; }
+  .header-sub { font-size: 13px; color: var(--secondary); margin-bottom: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 20px; padding: 3px 12px; font-size: 11.5px; }
+  .chip b { color: var(--accent); }
+
+  /* NAV TABS */
+  .nav { background: var(--primary); display: flex; flex-wrap: wrap; gap: 2px; padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .nav a { color: rgba(255,255,255,.65); text-decoration: none; padding: 11px 16px; font-size: 12px; font-weight: 500; border-bottom: 3px solid transparent; transition: .2s; white-space: nowrap; }
+  .nav a:hover, .nav a.active { color: #fff; border-bottom-color: var(--accent); }
+
+  /* CONTAINER */
+  .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 48px; }
+
+  /* SECTION */
+  .section { margin-bottom: 44px; scroll-margin-top: 60px; }
+  .sec-title { font-size: 15px; font-weight: 700; color: var(--primary); border-left: 5px solid var(--secondary); padding: 6px 0 6px 14px; margin-bottom: 18px; text-transform: uppercase; letter-spacing: .5px; display: flex; align-items: center; gap: 10px; }
+  .sec-title .cnt { background: var(--secondary); color: #fff; border-radius: 12px; font-size: 11px; padding: 1px 9px; font-weight: 700; }
+
+  /* KPI STRIP */
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .kpi { background: var(--white); border-radius: 10px; padding: 16px; text-align: center; border-top: 4px solid var(--secondary); box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+  .kpi-v { font-size: 28px; font-weight: 700; color: var(--primary); line-height: 1.1; }
+  .kpi-l { font-size: 11px; color: #777; margin-top: 4px; text-transform: uppercase; letter-spacing: .4px; }
+  .kpi.accent { border-top-color: var(--accent); } .kpi.accent .kpi-v { color: #996900; }
+  .kpi.success { border-top-color: var(--success); } .kpi.success .kpi-v { color: #006622; }
+  .kpi.danger  { border-top-color: var(--danger);  } .kpi.danger  .kpi-v { color: var(--danger); }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 12.5px; }
+  thead th { background: var(--primary); color: #fff; padding: 10px 13px; text-align: left; font-weight: 600; font-size: 12px; white-space: nowrap; }
+  thead th.sec2 { background: #1a6d72; }
+  thead th.sec3 { background: #7a3a00; }
+  thead th.sec4 { background: #555; }
+  tbody td { padding: 8px 13px; border-bottom: 1px solid #eef0f4; vertical-align: top; }
+  tbody tr:last-child td { border: none; }
+  tbody tr:nth-child(even) { background: #f8f9fb; }
+  td strong { color: var(--primary); }
+  .nb { white-space: nowrap; }
+
+  /* GRID CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 8px; }
+  .card { background: var(--white); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.07); overflow: hidden; }
+  .card-head { padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .card-head.p1 { background: var(--primary); }
+  .card-head.p2 { background: #1a6d72; }
+  .card-head.p3 { background: #7a4a00; }
+  .card-head.p4 { background: #555; }
+  .card-head.p5 { background: #6a1a3a; }
+  .card-head.p6 { background: var(--danger); }
+  .ico { width: 34px; height: 34px; background: rgba(255,255,255,.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .card-head h3 { color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+  .card-head p  { color: rgba(255,255,255,.7); font-size: 11px; margin-top: 2px; }
+  .card-body { padding: 14px 16px; }
+  ul.kp { list-style: none; }
+  ul.kp li { padding: 5px 0 5px 18px; position: relative; border-bottom: 1px solid #f0f2f5; font-size: 12.5px; line-height: 1.5; }
+  ul.kp li:last-child { border: none; }
+  ul.kp li::before { content: '›'; position: absolute; left: 0; color: var(--secondary); font-weight: 700; font-size: 15px; line-height: 1.3; }
+
+  /* BADGE */
+  .b { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 600; margin-left: 3px; }
+  .b-pri  { background:#e8eef5; border:1px solid #b0c4de; color:var(--primary); }
+  .b-sec  { background:#e3f5f6; border:1px solid #9dd5d8; color:#1a6d72; }
+  .b-acc  { background:#fff8e6; border:1px solid #fdb61d; color:#996900; }
+  .b-ok   { background:#e6f6ec; border:1px solid #86c99a; color:#006622; }
+  .b-red  { background:#fdecea; border:1px solid #f5a59a; color:#7a1000; }
+
+  /* ALERTS */
+  .alert { display: flex; gap: 12px; border-radius: 9px; padding: 13px 16px; margin-bottom: 12px; font-size: 12.5px; }
+  .a-warn { background:#fff8e6; border-left:4px solid var(--accent); }
+  .a-info  { background:#e8f4fd; border-left:4px solid var(--secondary); }
+  .a-ok    { background:#e6f6ec; border-left:4px solid var(--success); }
+  .a-red   { background:#fdecea; border-left:4px solid var(--danger); }
+  .a-ico   { font-size: 18px; flex-shrink: 0; padding-top: 2px; }
+  .a-title { font-weight: 700; margin-bottom: 3px; font-size: 13px; }
+
+  /* LOC LEGEND */
+  .loc-tag { display: inline-block; background: var(--primary); color: #fff; border-radius: 4px; padding: 1px 8px; font-size: 11px; font-weight: 600; margin-right: 4px; }
+  .loc-tag.h { background: #7a3a00; }
+  .loc-tag.o { background: #1a5a1a; }
+  .loc-tag.a { background: #6a1a3a; }
+  .loc-tag.c { background: #1a6d72; }
+  .loc-tag.g { background: #555; }
+
+  /* FOOTER */
+  .footer { background: var(--primary); color: rgba(255,255,255,.6); text-align: center; padding: 18px; font-size: 11.5px; margin-top: 40px; }
+  .footer strong { color: var(--accent); }
+
+  /* DESIGN NOTE BOX */
+  .dn { background: var(--white); border-radius: 9px; border: 1px solid #dce2ea; margin-bottom: 10px; overflow: hidden; }
+  .dn-head { background: var(--bg); padding: 9px 14px; font-weight: 700; font-size: 12px; color: var(--primary); border-bottom: 1px solid #dce2ea; display: flex; gap: 8px; align-items: center; }
+  .dn-body { padding: 12px 14px; font-size: 12.5px; line-height: 1.6; }
+  .dn-body p { margin-bottom: 6px; }
+  .dn-body p:last-child { margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="nhc-label">▪ Nam Hoang Controls — T&C Advisory Document</div>
+  <h1>THE SPIRIT OF SAIGON (TSS) — Tứ Giác Bến Thành</h1>
+  <div class="header-sub">Keypoints Chi Tiết Cơ Điện &amp; ELV · Số lượng · Vị trí · Lưu ý Thiết kế</div>
+  <div class="chips">
+    <div class="chip"><b>CĐT:</b> Saigon Glory LLC</div>
+    <div class="chip"><b>MEP:</b> Space M&E Design Consultant</div>
+    <div class="chip"><b>CD Rev 03:</b> 17/03/2026</div>
+    <div class="chip"><b>Địa điểm:</b> Số 1 Phạm Ngũ Lão, Q.1, TP.HCM</div>
+    <div class="chip"><b>Khu vực:</b> Hotel (TWA) · Office (TWA) · Commercial · Apartment (TWB)</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#overview" class="active">Tổng quan</a>
+  <a href="#elec">Điện Trung/Hạ Thế</a>
+  <a href="#gen">Máy Phát</a>
+  <a href="#hvac">HVAC</a>
+  <a href="#bms">BMS</a>
+  <a href="#elv-count">Số lượng ELV</a>
+  <a href="#drawings">Danh mục BV</a>
+  <a href="#design-notes">Lưu ý Thiết kế</a>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════ OVERVIEW ══════════════ -->
+<div class="section" id="overview">
+  <div class="sec-title">Tổng quan quy mô dự án</div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-v">55+</div><div class="kpi-l">Tầng nổi (TWB cao nhất)</div></div>
+    <div class="kpi"><div class="kpi-v">47</div><div class="kpi-l">Tầng cao nhất TWA (Hotel)</div></div>
+    <div class="kpi"><div class="kpi-v">6</div><div class="kpi-l">Tầng hầm (B6–B1)</div></div>
+    <div class="kpi accent"><div class="kpi-v">4</div><div class="kpi-l">Khu năng (Hotel/Office/Commercial/Apt)</div></div>
+    <div class="kpi accent"><div class="kpi-v">2</div><div class="kpi-l">Tower (TWA=Hotel+Office, TWB=Apt)</div></div>
+    <div class="kpi"><div class="kpi-v">22kV</div><div class="kpi-l">Nguồn điện đầu vào</div></div>
+    <div class="kpi danger"><div class="kpi-v">8+</div><div class="kpi-l">Máy phát Diesel</div></div>
+    <div class="kpi success"><div class="kpi-v">39</div><div class="kpi-l">Thang máy (giám sát BMS)</div></div>
+    <div class="kpi success"><div class="kpi-v">14</div><div class="kpi-l">BMS Schematic Sheets</div></div>
+    <div class="kpi"><div class="kpi-v">10</div><div class="kpi-l">Hệ thống ELV</div></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Khu vực</th><th>Tower</th><th>Tầng</th><th>Phòng BMS/Control</th><th>Ghi chú</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="loc-tag">GEN</span> Basement</td><td>Chung</td><td>B6 → B1</td><td>Control Room B1 (BMS Apartment + Chung)<br>Control Room B1 (BMS Chung)</td><td>MV Room, Generator, MDF, STP, Parking</td></tr>
+        <tr><td><span class="loc-tag c">COM</span> Podium Commercial</td><td>Chung</td><td>L1 → L10 + Tech (Cote+50m)</td><td>Phòng MDF &amp; IBS Room (L1, Podium)</td><td>17 gian hàng Commercial + Retail, Barie parking L1</td></tr>
+        <tr><td><span class="loc-tag o">OFF</span> Office</td><td>TWA</td><td>L11 → L22 + Tech Floor</td><td>Phòng BMS khu Office tại L9M (Podium mech)</td><td>L11–12 điển hình, L14/16/20 điển hình, L18/22 đặc biệt</td></tr>
+        <tr><td><span class="loc-tag h">HOT</span> Hotel</td><td>TWA</td><td>L23 → L47 + Tech (+230.2m)</td><td><strong>Hotel BMS Room: Basement 2</strong> (58.56 m²)</td><td>L23=lobby, L24–47=guest rooms, L22M/LMR=tech plant</td></tr>
+        <tr><td><span class="loc-tag a">APT</span> Apartment</td><td>TWB</td><td>L11 → L55 + Tech (+220.2m)</td><td>Control Room Apartment tại L2 (56.86 m²)</td><td>L12–20 &amp; L22–24 điển hình, L25–29 nhóm, L30+ đặc biệt</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ ĐIỆN TRUNG/HẠ THẾ ══════════════ -->
+<div class="section" id="elec">
+  <div class="sec-title">Điện Trung Thế &amp; Hạ Thế <span class="cnt">Chi tiết</span></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Thiết bị</th><th>Ký hiệu</th><th>Số lượng</th><th>Thông số</th><th>Vị trí</th><th>Phục vụ</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>Tủ Trung Thế</strong></td><td>MVSB-2</td><td>1 tủ</td><td>CB SF6 24kV/630A/25kA, Relay số 50,51,50N,51N,46,86</td><td>MV Room 2, B1</td><td>Public + Commercial Load</td></tr>
+        <tr><td><strong>Tủ Trung Thế</strong></td><td>MVSB-3</td><td>1 tủ</td><td>CB SF6 24kV/630A/25kA</td><td>MV Room, B1</td><td>Commercial Chiller</td></tr>
+        <tr><td><strong>MBA khô</strong></td><td>TX-1-PB</td><td>1</td><td>2000 kVA, 22/0.4kV, DYN11, Z=6%, Dry-type</td><td>B1</td><td>Public Load → MSB-1-PB</td></tr>
+        <tr><td><strong>MBA khô</strong></td><td>TX-2-C / TX-3-C</td><td>2</td><td>2500 kVA mỗi cái, 22/0.4kV, DYN11</td><td>B1</td><td>Commercial → MSB-2-C / MSB-3-C</td></tr>
+        <tr><td><strong>MBA khô</strong></td><td>TX-4-C</td><td>1</td><td>2000 kVA, 22/0.4kV, DYN11</td><td>B1</td><td>Chiller Commercial → MSB-4-C</td></tr>
+        <tr><td><strong>MBA khô</strong></td><td>TX-5-O</td><td>1</td><td>TBA kVA, Office</td><td>B1</td><td>Office → MSB-5-O</td></tr>
+        <tr><td><strong>MBA khô</strong></td><td>TX-6-H1/H2</td><td>2</td><td>TBA kVA, Hotel</td><td>B1</td><td>Hotel → MSB-6-H1 / MSB-6-H2</td></tr>
+        <tr><td><strong>MBA khô</strong></td><td>TX-7-A1/A2</td><td>2</td><td>TBA kVA, Apartment</td><td>B1 / L9M</td><td>Apartment → MSB-7-A1 / MSB-7-A2</td></tr>
+        <tr><td><strong>MSB Hotel</strong></td><td>MSB-6-H1/H2</td><td>2</td><td>ACB 4P 3200A/4000A, 50kA</td><td>L9M (Podium Mech)</td><td>LBS: L9M 3 cái; ACB tổng: 3200A, 800A, 1600A, 2000A, 4000A</td></tr>
+        <tr><td><strong>MSB Apartment</strong></td><td>MSB-7-A1/A2</td><td>2</td><td>ACB 4P 1250A–4000A</td><td>L9M</td><td>LBS: 1 cái; ACB: 1250A×2, 2000A×1, 4000A×1, 3200A×2</td></tr>
+        <tr><td><strong>Busduct chính</strong></td><td>–</td><td>Trục đứng</td><td>AL 3200A &amp; 4000A, 4W, Fire Resistant</td><td>Shaft tòa nhà</td><td>Phân phối từ B1 lên các tầng kỹ thuật</td></tr>
+        <tr><td><strong>Tụ bù APFC</strong></td><td>–</td><td>1 bank</td><td>16×50 kVAr = 800 kVAr, 16 bước tự động</td><td>MSB-1-PB, B1</td><td>Bù công suất phản kháng Public</td></tr>
+        <tr><td><strong>Multi-Function Meter</strong></td><td>MFM</td><td>≥10</td><td>KWh, P, Q, cosφ, V, I — Modbus TCP lên BMS</td><td>Tất cả MSB</td><td>Public: 2 MFM; Hotel: 2; Apartment: 2; + các MSB khác</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert a-warn">
+    <div class="a-ico">⚠️</div>
+    <div>
+      <div class="a-title">Lưu ý thiết kế: MSB Hotel đặt tại L9M — không phải B1</div>
+      MSB-6-H1/H2 và MSB-7-A1/A2 đặt tại <strong>Level 9M (Podium Mechanical Floor, Cote+50m)</strong>, không phải tầng hầm như thông thường. Phải kiểm tra busduct riser từ B1 lên L9M, chiều cao cột điện áp lớn — lưu ý phân đoạn busduct và kết nối tại landing điểm.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MÁY PHÁT ══════════════ -->
+<div class="section" id="gen">
+  <div class="sec-title">Máy Phát Điện Diesel <span class="cnt">8 máy</span></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Ký hiệu</th><th>Công suất</th><th>Điện áp</th><th>Vị trí</th><th>Cấp cho</th><th>Busduct ra</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>G-1</strong></td><td>2500 kVA (Prime)</td><td>0.4kV, 3P4W</td><td>B1</td><td>MSB-1-PB (Public)</td><td>Busduct AL 4000A</td></tr>
+        <tr><td><strong>G-2</strong></td><td>2500 kVA (Prime)</td><td>0.4kV, 3P4W</td><td>B1</td><td>MSB-2-C (Commercial)</td><td>Busduct AL 4000A</td></tr>
+        <tr><td><strong>G-3</strong></td><td>2000 kVA (Prime)</td><td>0.4kV, 3P4W</td><td>B1</td><td>MSB-3-C (Commercial)</td><td>Busduct AL 3200A</td></tr>
+        <tr><td><strong>G-4</strong></td><td>2000 kVA (Prime)</td><td>0.4kV, 3P4W</td><td>B1</td><td>MSB-4-C (Chiller Commercial)</td><td>Busduct AL 3200A</td></tr>
+        <tr><td><strong>G-5</strong></td><td>TBA</td><td>0.4kV</td><td>B1</td><td>MSB-5-O (Office)</td><td>–</td></tr>
+        <tr><td><strong>G-6 / G-7</strong></td><td>TBA</td><td>0.4kV</td><td>B1</td><td>MSB-6-H1/H2 (Hotel)</td><td>–</td></tr>
+        <tr><td><strong>G-8</strong></td><td>TBA</td><td>0.4kV</td><td>B1</td><td>MSB-7-A1/A2 (Apartment)</td><td>–</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-head p1"><div class="ico">⚡</div><div><h3>Tủ Hòa Đồng Bộ Generator</h3><p>SYNC-GEN-1 &amp; SYNC-GEN-2 — Basement 1</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li>Busbar tổng: <span class="b b-pri">6300A</span> — kết nối tất cả generator + MSB</li>
+        <li>2 tủ SYNC riêng biệt — mỗi tủ phụ trách 1 nhóm generator</li>
+        <li>ACB kết nối giữa hai tủ SYNC: Coupler Link C1/C2/C3</li>
+        <li>Giám sát BMS: Status ON/OFF/Trip tất cả ACB và generator</li>
+        <li>Hệ thống Diesel cấp nhiên liệu: Day tank + Transfer pump từ underground fuel tank</li>
+        <li>Làm mát máy phát: Remote Cooling System (xem bản vẽ TSS-E-00803)</li>
+      </ul></div>
+    </div>
+    <div class="card">
+      <div class="card-head p6"><div class="ico">⚠️</div><div><h3>Lưu ý vận hành Generator</h3><p>Critical — T&amp;C Phase</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li>Tổng công suất dự phòng: <strong>&gt;10,000 kVA</strong> — phải có load bank test</li>
+        <li>Hệ thống làm mát remote: kiểm tra đường ống coolant, áp suất và lưu lượng trước khi chạy tải</li>
+        <li>Fuel day tank: kiểm tra phao level sensor trước T&amp;C — cảnh báo mức dầu phải kết nối BMS</li>
+        <li>Thời gian chuyển nguồn ATS: yêu cầu &lt;15s cho tải quan trọng (Fire, Lift, BMS)</li>
+        <li>Bản vẽ Diesel Supply System: TSS-E-00801~00802 cần review kỹ trước commissioning</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ HVAC ══════════════ -->
+<div class="section" id="hvac">
+  <div class="sec-title">Hệ thống HVAC <span class="cnt">Chiller + AHU + VRV</span></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Chiller/Hệ thống</th><th>Ký hiệu</th><th>SL</th><th>Công suất</th><th>Loại / VFD</th><th>CDW In/Out</th><th>Vị trí plant</th><th>CPM</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Chiller Commercial</strong></td>
+          <td>CH-C-7-(1-3)</td><td>3</td>
+          <td>650 Ton / 2285 kW/máy</td>
+          <td>Water-Cooled, VFD, NPLV 0.35</td>
+          <td>31/36°C</td>
+          <td>L7 (hoặc TBA)</td>
+          <td><span class="b b-sec">BACnet IP</span></td>
+        </tr>
+        <tr>
+          <td><strong>Chiller Office</strong></td>
+          <td>CH-O-9M-(1,2,3)</td><td>3</td>
+          <td>230 Ton / 809 kW/máy</td>
+          <td>Water-Cooled, VFD, NPLV 0.35</td>
+          <td>31/36°C</td>
+          <td>L9M (Tech floor Cote+50m)</td>
+          <td><span class="b b-sec">BACnet IP</span></td>
+        </tr>
+        <tr>
+          <td><strong>Chiller Hotel</strong></td>
+          <td>CH-H-xxx</td><td>TBA</td>
+          <td>TBA</td>
+          <td>Water-Cooled, VFD</td>
+          <td>31/36°C</td>
+          <td>B2 / L9M (Hotel plant)</td>
+          <td><span class="b b-sec">BACnet IP</span></td>
+        </tr>
+        <tr>
+          <td><strong>VRV/VRF Apartment</strong></td>
+          <td>–</td><td>Nhiều cụm</td>
+          <td>Theo từng căn hộ</td>
+          <td>Air-Cooled (rooftop/balcony)</td>
+          <td>–</td>
+          <td>Roof + Technical floors TWB</td>
+          <td><span class="b b-acc">BACnet/LAN</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th class="sec2">Thiết bị HVAC</th><th class="sec2">Ký hiệu điển hình</th><th class="sec2">Vị trí</th><th class="sec2">Phục vụ</th><th class="sec2">DDC</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>PAU Hotel</strong></td><td>PAU-H-B2-1</td><td>Basement 2</td><td>BOH Hotel L1, B1, B2</td><td>DCU-H-B2</td></tr>
+        <tr><td><strong>AHU Apartment</strong></td><td>AHU-A-B2-1</td><td>Basement 2</td><td>Residential Lobby L1</td><td>DDC-A-B6 (thông qua B6)</td></tr>
+        <tr><td><strong>PAU Apartment</strong></td><td>PAU-A-32-1A</td><td>L32</td><td>Căn hộ các tầng trên</td><td>DDC-A-32</td></tr>
+        <tr><td><strong>FCU Hotel (điển hình)</strong></td><td>FCU-H-xx</td><td>Mỗi phòng khách sạn L23–L47</td><td>Phòng khách, hành lang</td><td>Modbus Gateway → DDC tầng</td></tr>
+        <tr><td><strong>Heatpump HWT Hotel</strong></td><td>HP-LMR-01/02/03/04</td><td>Technical Floor (+230.2m)</td><td>Hot water Hotel tầng trên</td><td>DCU-H-T</td></tr>
+        <tr><td><strong>Heatpump HWT Hotel</strong></td><td>HP-L22M-01/02/03/04</td><td>Level 22M</td><td>Hot water Hotel tầng dưới</td><td>DCU-H-22M</td></tr>
+        <tr><td><strong>Hot Water Tank</strong></td><td>HWT-LMR-01→04 / HWT-L22M-01→04</td><td>Tech (+230.2m) + L22M</td><td>Hotel HWS</td><td>Monitor qua DDC</td></tr>
+        <tr><td><strong>Cooling Tower</strong></td><td>CT-xxx</td><td>Roof / Technical floor</td><td>CDW cho tất cả Chiller</td><td>BMS qua DDC plant</td></tr>
+        <tr><td><strong>Exhaust/Supply Fan B6</strong></td><td>OAF-G-B6-1 / EAF-G-B6-1</td><td>Basement 6</td><td>STP/Pump room ventilation</td><td>BMS on/off/trip</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert a-info">
+    <div class="a-ico">ℹ️</div>
+    <div>
+      <div class="a-title">Kiến trúc DDC Hotel — Modbus Gateway cho FCU</div>
+      FCU Hotel không kết nối trực tiếp DDC mà dùng <strong>Modbus Gateway → DDC theo cụm tầng</strong>: DCU-H-B2 (B2), DCU-H-B1 (B1), DCU.2-H-9 (L9M), DCU-H-22/22M, DCU-H-47 (tầng trên), DCU-H-T (Technical roof). Mỗi cụm có ELV Rack riêng. Thiết kế dùng cáp STP AWG18 cho Modbus RTU, Cat6 cho BACnet IP.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ BMS ══════════════ -->
+<div class="section" id="bms">
+  <div class="sec-title">BMS — Building Management System <span class="cnt">14 Schematic Sheets</span></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>DDC / Controller</th><th>Ký hiệu</th><th>Vị trí đặt</th><th>Phụ trách hệ thống</th><th>Giao thức lên BMS</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>BMS Server chính (Apartment + Chung)</strong></td><td>Main Rack</td><td>Control Room, B1</td><td>BMS Apartment + General: Pump, Fire, Lift, Access</td><td>BACnet IP</td></tr>
+        <tr><td><strong>BMS Server Hotel</strong></td><td>Main Rack Hotel</td><td>Hotel BMS Room, B2 (58.56 m²)</td><td>BMS Hotel: Chiller CPM, AHU/PAU/FCU, HWT, Elec</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Basement Hotel</strong></td><td>DCU-H-B2</td><td>B2</td><td>PAU Hotel B2, Transfer pump, plant B2</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Basement Hotel</strong></td><td>DCU-H-B1</td><td>B1</td><td>MSB-6-H1/H2, Generator Hotel, MFM</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Chiller Hotel</strong></td><td>DCU-H-9M-CHILLER</td><td>L9M</td><td>Chiller Hotel CPM</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Plant L9M</strong></td><td>DCU-H-9M</td><td>L9M (Tech +50m)</td><td>PAU/AHU/CHWP L9M, Cooling fan, Lift</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC tầng Hotel (điển hình)</strong></td><td>DCU mỗi tầng</td><td>ELV Rack mỗi tầng</td><td>FCU/Thermostat qua Modbus Gateway</td><td>Modbus RTU → BACnet IP</td></tr>
+        <tr><td><strong>DDC L22M Hotel</strong></td><td>DCU-H-22M</td><td>L22M</td><td>HWT, Heatpump, SCHWP</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC L22 Hotel</strong></td><td>DCU-H-22</td><td>L22</td><td>PAU, pump</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Technical Roof Hotel</strong></td><td>DCU-H-T</td><td>Tech floor +230.2m</td><td>HWT, Heatpump, Booster pump, PAU, Lift</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC L47 Hotel</strong></td><td>DCU-H-47</td><td>L47</td><td>Plant tầng trên Hotel</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Apartment B6</strong></td><td>DDC-A-B6</td><td>B6</td><td>Water meter, MFM, Pump B6</td><td>Modbus TCP IP → BACnet IP</td></tr>
+        <tr><td><strong>DDC Apartment L1</strong></td><td>DDC-A-1</td><td>L1</td><td>AHU lobby, CSAF/CEAF/EAF fans, Fire pump</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Apartment L32</strong></td><td>DDC-A-32</td><td>L32</td><td>PAU, Transfer pump, Water tank</td><td>BACnet IP</td></tr>
+        <tr><td><strong>DDC Apartment L55</strong></td><td>DDC-A-55</td><td>L55 (top)</td><td>Plant tầng trên Apartment</td><td>BACnet IP</td></tr>
+        <tr><td><strong>CDU Panel Apartment</strong></td><td>CDU</td><td>Các tầng điển hình</td><td>VRV/VRF + ACS (Access Control) theo tầng</td><td>BACnet IP</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert a-ok">
+    <div class="a-ico">✅</div>
+    <div>
+      <div class="a-title">Giao thức cáp BMS — theo bản vẽ sơ đồ nguyên lý</div>
+      <strong>BACnet IP / Modbus TCP:</strong> Cáp Cat6 — kết nối DDC lên BMS Server<br>
+      <strong>Modbus RTU:</strong> Cáp STP AWG18 1P — kết nối FCU Thermostat, Gateway, MFM<br>
+      <strong>BACnet MSTP:</strong> Cáp STP AWG18 1P — kết nối DDC field level<br>
+      <strong>Nguồn DDC:</strong> Cáp CU/PVC/PVC 2×2.5mm² từ panel nguồn<br>
+      <strong>Signal:</strong> Cáp CU/PVC/PVC 2×1.0mm²
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Khu vực</th><th>Thiết bị BMS giám sát</th><th>Points (tổng hợp)</th><th>Ghi chú</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="loc-tag g">GEN</span></td><td>LBS (2), ACB 3200A (2), ACB 4000A (3+), MFM (2), ACB 2000A (2), ACB 1600A (1), MCCB (91), Lift (39)</td><td>AI: 214 / DI: 835 / DO: 134</td><td>Lift 39 thang: giám sát on/off/trip</td></tr>
+        <tr><td><span class="loc-tag h">HOT</span></td><td>LBS (3), Relay (2), ACB 3200A (4), MFM (2), ACB 800A/1600A/2000A/4000A, Heatpump (8), HWT (8), RCP</td><td>TBA — xem BMS point Hotel</td><td>RCU Hotel: Zigbee, PMS integration</td></tr>
+        <tr><td><span class="loc-tag a">APT</span></td><td>LBS (1), Relay (2), ACB 1250A (2), ACB 2000A (1), ACB 4000A (1), ACB 3200A (2), MCCB (15), MFM (2), VRV/VRF</td><td>TBA — xem BMS point Apartment</td><td>Smarthome Zigbee, CDU panel mỗi tầng</td></tr>
+        <tr><td><span class="loc-tag c">COM</span></td><td>Chiller CPM (3 cái, 650T mỗi cái), CHWP, CDWP, CT, AHU</td><td>TBA — CPM Commercial</td><td>CPM via BACnet IP</td></tr>
+        <tr><td><span class="loc-tag o">OFF</span></td><td>Chiller CPM (3 cái, 230T mỗi cái), CHWP, CDWP, AHU Office</td><td>TBA — CPM Office</td><td>CPM via BACnet IP</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ SỐ LƯỢNG ELV ══════════════ -->
+<div class="section" id="elv-count">
+  <div class="sec-title">Số lượng &amp; Vị trí Hệ thống ELV <span class="cnt">Chi tiết theo khu</span></div>
+
+  <div class="card-grid">
+
+    <!-- ICT -->
+    <div class="card">
+      <div class="card-head p1"><div class="ico">🌐</div><div><h3>ICT / Data Communications</h3><p>SPEC 27 20 00 — Toàn tòa nhà</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>MDF chính:</strong> 42U Rack, W800×D1000, ≥1200kg, 6 fans — <span class="b b-sec">Phòng MDF&IBS Room, Podium L1</span> (40.45 m² theo bản vẽ layout)</li>
+        <li><strong>IDF tầng (FDR):</strong> 15U/20U/27U Rack mỗi tầng — trong ELV Rack tại mỗi floor riser</li>
+        <li><strong>Cáp backbone:</strong> SM OS2 + OM4 Multimode, LC duplex, từ MDF xuống IDF từng tầng</li>
+        <li><strong>Cáp ngang:</strong> Cat6 UTP ≤24 AWG, từ IDF ra các outlet</li>
+        <li><strong>Core Switch:</strong> Layer 3, ≥250 Gbps, ≥190 Mpps, Dual PSU, tại MDF</li>
+        <li><strong>Access Switch PoE:</strong> Layer 2, ≥50 Gbps, 24×1GbE+4×SFP, 1 cái/IDF tầng</li>
+        <li><strong>WiFi AP:</strong> 802.11ax Wi-Fi 6, PoE, quản lý qua Controller (≥1300 AP) — phủ sóng toàn bộ khu vực chung + hành lang</li>
+        <li><strong>Firewall:</strong> ≥30 Gbps, tại MDF — 1 thiết bị chính</li>
+        <li><strong>PABX:</strong> Hệ thống tổng đài nội bộ — phòng MDF/server</li>
+        <li><strong>SFP Transceiver:</strong> 10G SM/MM cho uplink Core/Access Switch</li>
+      </ul></div>
+    </div>
+
+    <!-- PA -->
+    <div class="card">
+      <div class="card-head p2"><div class="ico">📢</div><div><h3>Public Address System (PA)</h3><p>SPEC 27 51 16 — 5 bản vẽ sơ đồ</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>Sơ đồ nguyên lý:</strong> 5 tờ (Sheet 1–5) — phủ toàn bộ Basement, Podium, TWA, TWB</li>
+        <li>Loa phân vùng (Zone): Basement B6–B1, Podium L1–L10, Office L11–L22, Hotel L23–L47, Apt L11–L55</li>
+        <li>Tích hợp <span class="b b-red">Fire Alarm Override</span>: khi cháy, PA chuyển sang chế độ thông báo sơ tán tự động</li>
+        <li>Rack PA đặt tại Control Room — liên kết với BMS qua relay</li>
+        <li>Loa ceiling/wall tại hành lang, lobby, khu chung; loa ngoài trời tại khu vực có yêu cầu IP54+</li>
+      </ul></div>
+    </div>
+
+    <!-- CCTV -->
+    <div class="card">
+      <div class="card-head p1"><div class="ico">📷</div><div><h3>CCTV — Camera Quan Sát</h3><p>SPEC 28 20 00 — 5 sơ đồ + layout</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>Camera Dome IP IR (Indoor):</strong> 2MP, IR ≥20m, PoE — <span class="loc-tag g">Hành lang Basement/Podium</span></li>
+        <li><strong>Camera Bullet IP IR (Outdoor IP65, IK10):</strong> 2MP, IR ≥30m — <span class="loc-tag g">Khu ngoài trời, sân bãi xe</span></li>
+        <li><strong>Camera Thermal IP66/IK10:</strong> Face Detection — <span class="loc-tag g">Cổng vào, khu vực an ninh cao</span></li>
+        <li><strong>Camera trong thang máy:</strong> Dome IP IR, 2MP, PoE — <span class="b b-pri">39 thang máy</span></li>
+        <li><strong>Tất cả camera:</strong> H.265/H.264, 30fps, Motion Detect, Tampering Alarm, PoE 802.3at</li>
+        <li><strong>NVR/Server lưu trữ:</strong> Phòng Control Room B1 (Apartment) và Hotel BMS Room B2 — lưu trữ trung bình (min 30 ngày)</li>
+        <li><strong>Network Switch CCTV:</strong> Cat6 + cáp quang riêng cho CCTV backbone</li>
+        <li><strong>Sơ đồ nguyên lý:</strong> 5 tờ (Sheet 1–5): Commercial, Office, Hotel, Apartment, Basement</li>
+      </ul></div>
+    </div>
+
+    <!-- ACS -->
+    <div class="card">
+      <div class="card-head p2"><div class="ico">🔐</div><div><h3>Access Control System (ACS)</h3><p>SPEC 28 10 00 — 4 sơ đồ (Sheet 1–4)</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>Sheet 1–2:</strong> ACS Public + Commercial (cổng vào, thang máy chung, tầng hầm)</li>
+        <li><strong>Sheet 3:</strong> ACS &amp; Intrusion — Hotel (L23–L47, cửa phòng, cổng BOH)</li>
+        <li><strong>Sheet 4:</strong> ACS &amp; Intrusion — Apartment (L11–L55, cổng căn hộ, lobby)</li>
+        <li><strong>Đầu đọc thẻ:</strong> DESFire EV2/EV3, Face ID + Palm ID — tại cổng vào Public, Commercial, Office, Apt lobby</li>
+        <li><strong>Speed gate / Turnstile:</strong> Khu vực Office lobby và Apartment lobby — với UHF reader</li>
+        <li><strong>Barie:</strong> Tại tất cả lối vào bãi xe (Barie thể hiện trên bản vẽ layout L1, Podium)</li>
+        <li><strong>Tích hợp:</strong> ACS + Lift + Parking dùng <span class="b b-acc">1 thẻ DESFire</span> cho toàn bộ dự án</li>
+        <li><strong>Exit button:</strong> Tại tất cả điểm kiểm soát — nút thoát khẩn cấp</li>
+        <li><strong>Server ACS:</strong> Control Room B1 — kết nối BMS qua High Level Interface</li>
+      </ul></div>
+    </div>
+
+    <!-- Parking -->
+    <div class="card">
+      <div class="card-head p3"><div class="ico">🚗</div><div><h3>Parking Control System</h3><p>SPEC 11 12 00 — 2 sơ đồ (Sheet 1–2)</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>Khu vực bãi xe:</strong> B6 → B1 (cư dân), L1/Podium (thương mại)</li>
+        <li><strong>B5 điển hình:</strong> Bãi cư dân 2271.23 m²</li>
+        <li><strong>Barie tại L1:</strong> ≥4 barie tại các lối vào Podium (thể hiện trên bản vẽ L1 layout)</li>
+        <li><strong>UHF Long-range reader:</strong> Đọc xa ≤12m, IP66 — tại cổng vào bãi xe</li>
+        <li><strong>Short-range reader:</strong> Mifare DESFire, 40–80mm — tại cột chắn, gate</li>
+        <li><strong>Thiết bị hỗ trợ:</strong> Mô-đun Mod.S/C36-A, Brisa 590 Plus, Cierzo Compac — thể hiện trên bản vẽ layout Parking (pages 13, 14)</li>
+        <li><strong>Hệ thống:</strong> H-602, 100∅ Fire Tube — tích hợp với fire alarm tại bãi xe</li>
+        <li><strong>UPS dự phòng:</strong> Bắt buộc cho toàn bộ hệ thống parking control</li>
+      </ul></div>
+    </div>
+
+    <!-- Panic/NKT -->
+    <div class="card">
+      <div class="card-head p4"><div class="ico">🆘</div><div><h3>Panic Alarm &amp; NKT Refuge</h3><p>SPEC 28 49 17 — 2 sơ đồ</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>Sheet 1–2:</strong> Phủ toàn bộ nhà vệ sinh NKT (Disabled Refuge Toilet) tòa nhà</li>
+        <li><strong>Nút gọi khẩn:</strong> IP Door Station, PoE, ABS plastic, UL/CE certified — tại mỗi WC NKT</li>
+        <li><strong>Master Station trung tâm:</strong> PoE, RJ45 TCP/IP, màn hình LCD — tại Control Room hoặc Security desk</li>
+        <li><strong>Vị trí WC NKT điển hình:</strong> Mỗi tầng Podium (L1–L9), một số tầng Hotel và Apartment</li>
+        <li>Chứng nhận: UL, ISO 9001/14001, CE, TIA/EIA 568</li>
+      </ul></div>
+    </div>
+
+    <!-- Intercom -->
+    <div class="card">
+      <div class="card-head p5"><div class="ico">📞</div><div><h3>Audio/Video Intercom</h3><p>SPEC 28 15 23.17 — 1 sơ đồ</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>Lobby Phone (bộ gọi sảnh):</strong> IP65, camera HD 1280×720, PoE — tại mỗi cổng vào tòa nhà Apartment và Hotel lobby</li>
+        <li><strong>Apartment Video Phone (màn hình căn hộ):</strong> 10" touch screen WVGA PoE — 1 cái/căn hộ</li>
+        <li><strong>Giao thức:</strong> SIP over IP, TCP/IP, PoE 802.3af — cùng hạ tầng mạng ICT</li>
+        <li><strong>Vỏ máy:</strong> Lobby = Inox + Die-cast aluminum (outdoor IP65); Apt = ABS 10"</li>
+        <li><strong>Kết nối:</strong> Qua hệ thống mạng IDF tầng — không cần cáp riêng nếu thiết kế VLAN đúng</li>
+        <li>Lưu trữ: Server Intercom tại Control Room — hỗ trợ lưu trữ cuộc gọi</li>
+      </ul></div>
+    </div>
+
+    <!-- RCU Hotel -->
+    <div class="card">
+      <div class="card-head p3"><div class="ico">🏨</div><div><h3>Room Control Unit — Hotel</h3><p>Khối Hotel TWA, L23–L47</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>RCU mỗi phòng:</strong> Modular type, DIN rail, Zigbee + IP — điều khiển đèn, rèm, AC, khóa</li>
+        <li><strong>Tích hợp PMS</strong> (Property Management System) qua BACnet IP — BMS Hotel nhận dữ liệu từ PMS để điều khiển nhiệt độ theo tình trạng phòng</li>
+        <li><strong>RCU Management Server:</strong> Trong Hotel BMS Room B2 — quản lý tập trung</li>
+        <li><strong>Thermostat phòng:</strong> Modbus RTU → Modbus Gateway → DDC tầng → BMS</li>
+        <li><strong>FCU phòng khách sạn:</strong> Mỗi phòng có 2 FCU (thể hiện trên sơ đồ BMS Hotel)</li>
+        <li>Lưu ý: Tầng Hotel: L23=Lobby Hotel, L24 đến L47 = phòng khách (điển hình), khoảng 24 tầng × số phòng/tầng</li>
+      </ul></div>
+    </div>
+
+    <!-- Smarthome Apt -->
+    <div class="card">
+      <div class="card-head p5"><div class="ico">🏠</div><div><h3>Smarthome Automation — Apartment</h3><p>Khối Apartment TWB, L11–L55</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>Zigbee 3.3 Hub/Gateway:</strong> 1 cái/căn hộ hoặc 1 cái/cụm — kết nối các thiết bị thông minh</li>
+        <li><strong>Công tắc thông minh:</strong> 1G/2G/3G Dimmer + On/Off + Curtain Switch, Zigbee 3.3 / Z-Wave, 220VAC</li>
+        <li><strong>Cảm biến cửa:</strong> Window/Door sensor tích hợp — kết nối Smarthome hub</li>
+        <li><strong>CDU Panel:</strong> Trong ELV Rack mỗi tầng — quản lý Smarthome + ACS căn hộ tầng đó</li>
+        <li><strong>VRV/VRF tích hợp:</strong> Qua BACnet/LAN từ nhà sản xuất VRV</li>
+        <li><strong>Lưu ý nhiễu:</strong> Zigbee 2.4 GHz — cần channel planning tránh xung đột Wi-Fi 2.4 GHz AP trên cùng tầng</li>
+        <li>Tầng Apartment điển hình: L12–20 &amp; L22–24 (dùng chung 1 bản vẽ), L25–29 (nhóm), L30–L55 đặc biệt</li>
+      </ul></div>
+    </div>
+
+    <!-- Lighting Control -->
+    <div class="card">
+      <div class="card-head p2"><div class="ico">💡</div><div><h3>Lighting Control System</h3><p>SPEC 26 51 00 — 5 sơ đồ (Sheet 1–5)</p></div></div>
+      <div class="card-body"><ul class="kp">
+        <li><strong>5 tờ sơ đồ:</strong> Phủ Basement, Podium, TWA, TWB — chiếu sáng cảnh quan + khu vực chung</li>
+        <li>Tích hợp BMS qua <span class="b b-sec">BACnet IP</span> — Lighting Control System kết nối về BMS Hotel (thể hiện trên BMS schematic)</li>
+        <li><strong>Façade Lighting Panel:</strong> DB-FCD-G-B1 — chiếu sáng mặt đứng</li>
+        <li><strong>Landscape Panel:</strong> DB-LS-G-B1 — chiếu sáng cảnh quan</li>
+        <li>DALI hoặc Modbus cho dimming — cần xác nhận với nhà thầu ELV</li>
+      </ul></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ DANH MỤC BẢN VẼ ══════════════ -->
+<div class="section" id="drawings">
+  <div class="sec-title">Danh mục Bản vẽ ELV <span class="cnt">CD Rev 03 — 03/2026</span></div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th>Khu vực</th><th>Loại bản vẽ</th><th>Số lượng tờ</th><th>Phạm vi tầng</th><th>Tỉ lệ</th>
+      </tr></thead>
+      <tbody>
+        <tr><td rowspan="9"><strong>I. GENERAL</strong></td><td>Data-Tel Schematic Commercial</td><td>1</td><td>–</td><td>NTS</td></tr>
+        <tr><td>Data-Tel Schematic Office</td><td>1</td><td>–</td><td>NTS</td></tr>
+        <tr><td>PA System Schematic</td><td>5 tờ</td><td>Toàn tòa nhà</td><td>NTS</td></tr>
+        <tr><td>CCTV Schematic</td><td>5 tờ</td><td>Toàn tòa nhà</td><td>NTS</td></tr>
+        <tr><td>ACS Schematic (Public/Commercial)</td><td>2 tờ</td><td>–</td><td>NTS</td></tr>
+        <tr><td>ACS &amp; Intrusion — Hotel</td><td>1 tờ</td><td>Hotel</td><td>NTS</td></tr>
+        <tr><td>ACS &amp; Intrusion — Apartment</td><td>1 tờ</td><td>Apartment</td><td>NTS</td></tr>
+        <tr><td>Parking System Schematic</td><td>2 tờ</td><td>B6–L1</td><td>NTS</td></tr>
+        <tr><td>Disable Refuge Alarm Schematic</td><td>2 tờ</td><td>–</td><td>NTS</td></tr>
+        <tr><td></td><td>Video Door Phone Schematic</td><td>1 tờ</td><td>Apartment</td><td>NTS</td></tr>
+        <tr><td></td><td><strong>BMS System Schematic</strong></td><td><strong>14 tờ</strong> (Sheet 1–14)</td><td>Toàn tòa nhà</td><td>NTS</td></tr>
+        <tr><td></td><td>Lighting Control Schematic</td><td>5 tờ</td><td>Toàn tòa nhà</td><td>NTS</td></tr>
+        <tr><td><strong>II. BASEMENT</strong></td><td>ELV Layout B6 → B1</td><td>16 tờ (mỗi tầng 2–3 tờ)</td><td>B6, B5 (3t), B4 (3t), B3 (3t), B2 (3t), B1 (3t)</td><td>1:250/150</td></tr>
+        <tr><td><strong>III. PODIUM</strong></td><td>ELV Layout L1 → L10 + Tech (+50m)</td><td>33 tờ</td><td>L1–L9 (3t/tầng), Tech (3t), L10 (3t)</td><td>1:250/150</td></tr>
+        <tr><td rowspan="2"><strong>IV. TWA (Office+Hotel)</strong></td><td>Office ELV: L11–L22 + Tech</td><td>6 tờ</td><td>L11–12, L14/16/20, L13/15/17/19/21, L18, L22, Tech</td><td>1:100</td></tr>
+        <tr><td>Hotel ELV: L23–L47 + Tech (+230.2m)</td><td>17 tờ</td><td>L23 đến L47 (từng tầng/nhóm) + Tech</td><td>1:100</td></tr>
+        <tr><td><strong>V. TWB (Apartment)</strong></td><td>Apartment ELV: L11–L55 + Tech (+220.2m)</td><td>21 tờ</td><td>L11, L12-24 (nhóm), L21, L25-29, L30–55 (từng tầng/nhóm) + Tech</td><td>1:100</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert a-info">
+    <div class="a-ico">📋</div>
+    <div>
+      <div class="a-title">Tổng số bản vẽ ELV: ước tính ~120 tờ (CD Rev 03)</div>
+      Các bản vẽ ELV được phát hành đến Rev 03 (17/03/2026). Một số tờ BMS Schematic (Sheet 11, 13) có ghi chú "Cập nhật bỏ kết nối BMS cho Chiller Commercial" — đây là thay đổi quan trọng cần xác nhận lại scope BMS với CĐT trước khi T&C.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LƯU Ý THIẾT KẾ ══════════════ -->
+<div class="section" id="design-notes">
+  <div class="sec-title">⚠️ Lưu ý Thiết kế — Điểm quan trọng cho T&C &amp; BMS</div>
+
+  <div class="dn">
+    <div class="dn-head">🔴 &nbsp;Thay đổi BMS Schematic Rev 03: Bỏ kết nối BMS cho Chiller Commercial</div>
+    <div class="dn-body">
+      <p>BMS Schematic Sheet 11 và Sheet 13 (Rev 03, 17/03/2026) có ghi chú <strong>"Cập nhật bỏ kết nối BMS cho Commercial Chiller"</strong>. Điều này có nghĩa là Chiller Commercial (3× 650T) có thể không tích hợp trực tiếp vào BMS trung tâm mà chỉ chạy standalone CPM.</p>
+      <p>→ <strong>Hành động cần thiết:</strong> Xác nhận lại scope tích hợp BACnet giữa CPM Commercial và BMS trước khi tender hoặc ký hợp đồng T&C. Kiểm tra lại bản vẽ BMS Sheet 6 (CPM Commercial) xem có còn connection hay không.</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🔴 &nbsp;MSB Hotel và Apartment đặt tại L9M — không phải B1</div>
+    <div class="dn-body">
+      <p>MSB-6-H1/H2 (Hotel) và MSB-7-A1/A2 (Apartment) đặt tại <strong>Level 9M (Technical Floor Cote+50.0m)</strong>. Đây là điểm bất thường so với thiết kế thông thường — toàn bộ busduct riser phải chạy từ B1 qua Podium lên L9M mà không có điểm tiếp điện trung gian.</p>
+      <p>→ <strong>Lưu ý T&C:</strong> Phải kiểm tra sụt áp busduct dài, kết nối busduct tại landing L9M, và cách nhiệt busduct qua các vùng không có HVAC (shaft bãi xe).</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟡 &nbsp;Modbus Gateway tầng Hotel — điểm single point of failure</div>
+    <div class="dn-body">
+      <p>Toàn bộ FCU và Thermostat Hotel kết nối qua <strong>Modbus Gateway → DDC tầng</strong>. Nếu Gateway bị lỗi, toàn bộ FCU tầng đó mất kiểm soát từ BMS. Thiết kế không thể hiện rõ redundancy cho Gateway.</p>
+      <p>→ <strong>Khuyến nghị:</strong> Đề xuất CĐT/nhà thầu BMS cung cấp Gateway có dual-port hoặc dự phòng nóng. Trong T&C phải test failure scenario: ngắt Gateway, xem FCU hoạt động local hay dừng.</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟡 &nbsp;VRV/VRF Apartment — giao thức tích hợp BMS phụ thuộc vendor</div>
+    <div class="dn-body">
+      <p>Bản vẽ ghi rõ <em>"Interface via BACnet or LAN (base on VRV/VRF supplier)"</em>. Điều này có nghĩa giao thức chưa cố định — nếu VRV supplier không hỗ trợ BACnet native, sẽ cần Gateway Modbus/Lon → BACnet, phát sinh chi phí và độ phức tạp.</p>
+      <p>→ <strong>Hành động:</strong> Xác nhận sớm nhà cung cấp VRV (Daikin/Mitsubishi/LG) và driver BACnet có sẵn không. Nếu phải qua Gateway, cần làm rõ scope cung cấp (BMS hay MEP contractor).</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟡 &nbsp;Zigbee Smarthome 2.4GHz vs WiFi AP — cần channel planning</div>
+    <div class="dn-body">
+      <p>Smarthome Apartment dùng Zigbee 3.3 trên băng 2.4 GHz. WiFi AP 802.11ax cũng có radio 2.4 GHz trên cùng tầng. Nếu không có channel planning, sẽ xảy ra interference giảm độ tin cậy điều khiển đèn/rèm/AC.</p>
+      <p>→ <strong>Khuyến nghị:</strong> Zigbee sử dụng channel 15, 20, 25 (tránh WiFi ch1/6/11). Coordinator Zigbee phải có công suất phát đủ mạnh hoặc dùng mạng mesh. Phải có test interference trong T&C.</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟡 &nbsp;Hotel BMS Room tại B2 — nguồn UPS riêng</div>
+    <div class="dn-body">
+      <p>Hotel BMS Server đặt tại <strong>B2 (58.56 m²)</strong>, nguồn từ Central UPS. Trong khi đó BMS Apartment/Chung đặt tại <strong>B1 Control Room</strong>. Hai phòng BMS riêng biệt nhưng phải kết nối với nhau qua BACnet IP backbone.</p>
+      <p>→ <strong>Lưu ý:</strong> Cần có fiber link giữa B1 và B2 BMS rooms với redundancy. UPS cho Hotel BMS Room B2 phải có đủ runtime (min 2h). Phòng B2 cần kiểm tra điều hòa riêng cho server room.</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟢 &nbsp;Thang máy — 39 thang, giám sát BMS qua High Level Interface</div>
+    <div class="dn-body">
+      <p>Toàn bộ 39 thang máy được giám sát on/off/trip qua BMS. Bản vẽ BMS Apartment (Sheet 13) thể hiện Lift Control Panel kết nối về DDC-A-1 tại L1. BMS Hotel (Sheet 11) thể hiện Lift tích hợp vào DCU-H-9M.</p>
+      <p>→ <strong>T&C checklist:</strong> Kiểm tra Fire Recall mode (tất cả thang về tầng thoát hiểm khi có cháy), Emergency Power Operation (EPO) khi mất điện lưới, và integration test giữa Fire Alarm → BMS → Lift panel.</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟢 &nbsp;ACS tích hợp Lift + Parking — 1 thẻ DESFire duy nhất</div>
+    <div class="dn-body">
+      <p>Thiết kế yêu cầu 1 thẻ DESFire EV2/EV3 hoạt động cho cả ACS, Lift, Parking. Đây là tích hợp phức tạp đòi hỏi cùng 1 credential management platform.</p>
+      <p>→ <strong>Rủi ro:</strong> Nếu ACS vendor, Lift vendor và Parking vendor dùng các hệ thống khác nhau, cần middleware tích hợp. Phải xác nhận compatibility matrix trước khi mua thiết bị. Trong T&C phải test full scenario: check-in thẻ → mở cửa → gọi thang → vào bãi xe.</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟢 &nbsp;Hệ thống cáp ELV — trunking W150×H100mm, AFFL +3700mm</div>
+    <div class="dn-body">
+      <p>Toàn bộ cáp ELV đi trong cable trunking W150×H100mm tại AFFL +3700mm — thống nhất trên tất cả các tầng Basement. Riêng tại khu thương mại và Office, cáp ELV đi trong conduit riêng.</p>
+      <p>→ <strong>Lưu ý phối hợp:</strong> Trunking ELV phải tách biệt hoàn toàn với trunking cáp điện lực (EMI separation min 300mm). Kiểm tra xem trunking có đủ capacity cho routing cả CCTV, ACS, PA, BMS, ICT không — thực tế tại dự án lớn thường phải dùng thêm conduit bổ sung.</p>
+    </div>
+  </div>
+
+  <div class="dn">
+    <div class="dn-head">🟡 &nbsp;Tầng kỹ thuật Hotel +230.2m và Apartment +220.2m — điều kiện làm việc</div>
+    <div class="dn-body">
+      <p>Đây là tầng kỹ thuật trên cao, không có HVAC đầy đủ trong giai đoạn thi công. Thiết bị đặt tại đây: Heatpump, HWT, DDC-H-T, DDC-A-55, Booster pump.</p>
+      <p>→ <strong>Lưu ý T&C:</strong> Nhiệt độ môi trường tại rooftop kỹ thuật có thể lên đến 40°C+ vào mùa hè. Cần kiểm tra nhiệt độ vận hành của DDC, UPS, switch đặt tại đây. Phải có pre-commissioning AC cho server/ELV room trước khi đưa BMS vào hoạt động.</p>
+    </div>
+  </div>
+
+</div><!-- /section design-notes -->
+
+</div><!-- /container -->
+
+<div class="footer">
+  Tài liệu tổng hợp nội bộ — <strong>NAM HOANG CONTROLS</strong> · BMS · T&C · Niagara ·
+  Nguồn: TSS CD Rev 03 (17/03/2026) + Tender VE #01 (03/2026) · MEP Consultant: Space M&E Design
+</div>
+
+<script>
+// Smooth nav highlight
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+});
+navLinks.forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+}));
+</script>
+</body>
+</html>
